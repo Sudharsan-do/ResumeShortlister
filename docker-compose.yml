@@ -1,0 +1,65 @@
+services:
+  shortlister:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PRELOAD_EMBED_MODEL: "false"
+    image: semantic-resume-shortlister:latest
+    volumes:
+      - ./data:/app/data
+      - ./llmout:/app/llmout
+      - ./models:/app/models
+      - ./output:/app/output
+    environment:
+      - HF_HOME=/app/models
+      - SENTENCE_TRANSFORMERS_HOME=/app/models
+      - TERM_MATCHER_CACHE=/app/models/term_matcher_cache.sqlite
+    command:
+      - rank.py
+      - --candidates
+      - data/candidates.jsonl
+      - --out
+      - output/submission.csv
+      - --no-explain
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["explain"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  shortlister-explain:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: semantic-resume-shortlister:latest
+    profiles: ["explain"]
+    depends_on:
+      - ollama
+    network_mode: "service:ollama"
+    volumes:
+      - ./data:/app/data
+      - ./llmout:/app/llmout
+      - ./models:/app/models
+      - ./output:/app/output
+    environment:
+      - HF_HOME=/app/models
+      - SENTENCE_TRANSFORMERS_HOME=/app/models
+      - TERM_MATCHER_CACHE=/app/models/term_matcher_cache.sqlite
+    command:
+      - rank.py
+      - --candidates
+      - data/candidates.jsonl
+      - --out
+      - output/submission.csv
+      - --explain
+      - --model
+      - qwen2.5:3b
+      - --workers
+      - "4"
+
+volumes:
+  ollama_data:

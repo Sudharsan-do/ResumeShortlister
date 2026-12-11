@@ -1,0 +1,141 @@
+from sentence_transformers import SentenceTransformer
+
+from term_matrix_matcher import TermMatrixMatcher
+
+TEST_PAIRS = [
+    ("Built and shipped a dense retrieval pipeline using sentence-transformers serving live traffic.",
+     "Built and shipped a dense retrieval pipeline using sentence-transformers or similar models serving live traffic.",
+     True, "Direct match: dense retrieval pipeline"),
+    ("Migrated the existing BM25-only retrieval to a hybrid setup combining sparse and dense vectors.",
+     "Built a hybrid retrieval system blending dense and BM25 signals, tuning fusion weights against engagement metrics.",
+     True, "BM25 hybrid retrieval"),
+    ("Fine-tuned LLaMA-2-7B and Mistral-7B variants using LoRA and QLoRA for domain-specific candidate-JD matching.",
+     "Applied LoRA or QLoRA to adapt a base LLM for a domain-specific retrieval or generation task.",
+     True, "LoRA fine-tuning"),
+    ("Owned the end-to-end ranking pipeline at a recommendations-heavy consumer product.",
+     "Owned a search or ranking feature from design through production deployment at a product-focused company.",
+     True, "End-to-end ranking ownership"),
+    ("Deployed and maintained Pinecone serving real search traffic for our candidate matching product.",
+     "Deployed and maintained a vector database (e.g. Pinecone, Qdrant, Weaviate, Milvus) serving real search traffic.",
+     True, "Pinecone vector DB in production"),
+    ("Built offline benchmarks using NDCG and MRR to measure ranking quality across model iterations.",
+     "Built offline benchmarks using NDCG, MRR, or MAP to measure ranking quality across model iterations.",
+     True, "Ranking evaluation metrics"),
+    ("Implemented a two-tower neural architecture for candidate retrieval, training on click-through data.",
+     "Built or trained a two-tower, bi-encoder, or dual-encoder model for retrieval.",
+     True, "Two-tower retrieval model"),
+    ("Designed and ran A/B tests on ranking model variants, measuring impact on click-through rate and booking conversion.",
+     "Ran A/B tests or interleaving experiments to validate ranking changes against online metrics.",
+     True, "A/B testing ranking models"),
+    ("Managed a feature store on Feast powering real-time ranking features for the search backend.",
+     "Built or maintained a feature store or feature pipeline feeding real-time signals into a ranking model.",
+     True, "Feature store for ranking"),
+    ("Applied ONNX Runtime quantization and TensorRT to cut P99 inference latency by 40% on our embedding service.",
+     "Applied quantization, caching, or model distillation to reduce inference latency or serving costs.",
+     True, "Inference optimization"),
+    ("Collected click logs and recruiter accept/reject labels to build a relevance training set for our search ranker.",
+     "Collected and curated human-labeled relevance judgments or implicit feedback signals to power ranking evaluation.",
+     True, "Relevance label collection"),
+    ("Designed the candidate-job matching logic considering both what the candidate wants and what the employer needs.",
+     "Designed ranking or recommendation logic where both supply-side (candidates) and demand-side (jobs/roles) needed to be considered.",
+     True, "Two-sided marketplace ranking"),
+    ("Led the design of two product subsystems through full lifecycle: concept, DFM/DFMA review, prototype, production tooling.",
+     "Owned a search or ranking feature from design through production deployment at a product-focused company.",
+     False, "FP: Mechanical engineering != search ranking"),
+    ("Managed daily fulfillment operations across 3 warehouses, managing a team of 80 across receiving, picking, packing.",
+     "Shipped ranking or retrieval improvements that moved product metrics (CTR, session depth, conversion) measurably.",
+     False, "FP: Warehouse operations != ranking improvements"),
+    ("Owned the demand-generation function -- content marketing, paid acquisition, SEO, email nurture.",
+     "Designed ranking or recommendation logic where both supply-side (candidates) and demand-side (jobs/roles) needed to be considered.",
+     False, "FP: Marketing demand-gen != ranking logic"),
+    ("Enterprise sales of cloud software solutions into the mid-market segment. Carried a $1.8M ARR quota.",
+     "Applied quantization, caching, or model distillation to reduce inference latency or serving costs.",
+     False, "FP: Enterprise sales != ML inference optimization"),
+    ("Built computer vision models for image moderation using PyTorch -- fine-tuned ResNet variants.",
+     "Fine-tuned a bi-encoder or cross-encoder on custom relevance data to boost retrieval quality for a specific domain.",
+     False, "FP: CV fine-tuning != retrieval fine-tuning"),
+    ("Built and maintained data pipelines on Apache Airflow processing ~500GB of daily transactional data.",
+     "Built and shipped a dense retrieval pipeline using sentence-transformers or similar models serving live traffic.",
+     False, "FP: Data pipeline != retrieval pipeline"),
+    ("Contributed to ML feature engineering and model deployment for a fraud-detection product.",
+     "Owned a search or ranking feature from design through production deployment at a product-focused company.",
+     False, "FP: Fraud detection != search ranking"),
+    ("Backend development with Python (FastAPI), PostgreSQL, and Redis at a B2B SaaS product.",
+     "Collected and curated human-labeled relevance judgments or implicit feedback signals to power ranking evaluation.",
+     False, "FP: Backend development != relevance judgments"),
+    ("Developed a recommendation engine for an e-commerce site using collaborative filtering on purchase history.",
+     "Built and shipped a dense retrieval pipeline using sentence-transformers or similar models serving live traffic.",
+     False, "FP: Collaborative filtering != dense retrieval"),
+    ("Built a Kubernetes-based CI/CD pipeline with automated testing, canary deployments, and rollback.",
+     "Built or maintained a feature store or feature pipeline feeding real-time signals into a ranking model.",
+     False, "FP: CI/CD pipeline != feature pipeline"),
+    ("Trained a GPT-2 language model from scratch on internal documentation for auto-completion.",
+     "Applied LoRA or QLoRA to adapt a base LLM for a domain-specific retrieval or generation task.",
+     False, "FP: GPT-2 from scratch != LoRA fine-tuning"),
+    ("Managed Google Ads and Facebook Ads campaigns, optimizing cost-per-click and conversion rates.",
+     "Ran A/B tests or interleaving experiments to validate ranking changes against online metrics.",
+     False, "FP: Ad campaign management != ranking A/B tests"),
+    ("Configured and scaled a Qdrant vector database cluster in AWS to handle real-time similarity search over 50M embeddings.",
+     "Deployed and maintained a vector database (e.g. Pinecone, Qdrant, Weaviate, Milvus) serving real search traffic.",
+     True, "Qdrant vector DB in production"),
+    ("Evaluated search ranking changes using offline MAP and NDCG benchmarks across historical query logs.",
+     "Built offline benchmarks using NDCG, MRR, or MAP to measure ranking quality across model iterations.",
+     True, "MAP and NDCG evaluation"),
+    ("Trained a dual-encoder model using contrastive learning to retrieve relevant candidate profiles for job queries.",
+     "Built or trained a two-tower, bi-encoder, or dual-encoder model for retrieval.",
+     True, "Dual-encoder candidate retrieval"),
+    ("Compressed embedding models via 8-bit dynamic quantization and knowledge distillation, halving GPU inference cost.",
+     "Applied quantization, caching, or model distillation to reduce inference latency or serving costs.",
+     True, "Quantization and distillation cost reduction"),
+    ("Tuned PostgreSQL relational database queries by creating composite B-tree indexes and vacuuming user tables.",
+     "Deployed and maintained a vector database (e.g. Pinecone, Qdrant, Weaviate, Milvus) serving real search traffic.",
+     False, "FP: Relational SQL indexing != vector database"),
+    ("Trained and deployed a BERT sequence classifier with cross-entropy loss for customer support ticket routing.",
+     "Built or trained a two-tower, bi-encoder, or dual-encoder model for retrieval.",
+     False, "FP: Text classification != two-tower retrieval"),
+    ("Constructed daily PySpark batch ETL pipelines aggregating historical event logs into our Snowflake data warehouse.",
+     "Built or maintained a feature store or feature pipeline feeding real-time signals into a ranking model.",
+     False, "FP: Spark batch ETL != real-time ranking feature store"),
+    ("Configured Docker containers and Helm charts to autoscale stateless API pods on AWS EKS.",
+     "Applied quantization, caching, or model distillation to reduce inference latency or serving costs.",
+     False, "FP: Kubernetes container autoscaling != inference model optimization"),
+    ("Built an internal support assistant using LangChain and GPT-4 API with prompt engineering and few-shot examples.",
+     "Applied LoRA or QLoRA to adapt a base LLM for a domain-specific retrieval or generation task.",
+     False, "FP: Prompt engineering API wrapper != LoRA model adaptation"),
+    ("Implemented automated unit tests and integration test suites using pytest and mock fixtures, reaching 95% code coverage.",
+     "Built offline benchmarks using NDCG, MRR, or MAP to measure ranking quality across model iterations.",
+     False, "FP: Software unit testing != ranking evaluation benchmarks"),
+    ("Set up Mixpanel and Google Analytics custom event tracking to measure funnel drop-off on the checkout page.",
+     "Ran A/B tests or interleaving experiments to validate ranking changes against online metrics.",
+     False, "FP: Web analytics tracking != ranking A/B tests"),
+    ("Managed an Elasticsearch cluster with BM25 keyword matching, custom analyzers, and synonym token filters.",
+     "Built a hybrid retrieval system blending dense and BM25 signals, tuning fusion weights against engagement metrics.",
+     False, "FP: BM25-only Elasticsearch != hybrid dense-BM25 retrieval"),
+    ("Wrote regular expressions and spaCy rule matchers to parse skills, degrees, and job titles from PDF resumes.",
+     "Designed ranking or recommendation logic where both supply-side (candidates) and demand-side (jobs/roles) needed to be considered.",
+     False, "FP: Resume regex parsing != two-sided marketplace ranking"),
+    ("Trained a LightGBM classification model on customer transaction logs to predict 30-day subscription churn.",
+     "Owned a search or ranking feature from design through production deployment at a product-focused company.",
+     False, "FP: Customer churn prediction != search/ranking feature ownership"),
+]
+
+REFERENCE = {1: 0.9574, 2: 0.4560, 13: 0.0337}
+
+model = SentenceTransformer("BAAI/bge-m3")
+m = TermMatrixMatcher(model, tau=0.60, weighting="idf+keybert")
+m.fit_idf({s for p, h, _, _ in TEST_PAIRS for s in (p, h)})
+
+print("Reference check (rescaled, tau=0.60, bidirectional, idf+keybert)")
+for number, expected_score in REFERENCE.items():
+    premise, hypothesis, _, _ = TEST_PAIRS[number - 1]
+    got = round(m.match(premise, hypothesis).score, 4)
+    status = "OK" if abs(got - expected_score) < 1e-3 else "MISMATCH"
+    print(f"  pair {number:02d}: got={got:.4f} expected={expected_score:.4f} {status}")
+
+print("\nAll pairs")
+for number, (premise, hypothesis, label, description) in enumerate(TEST_PAIRS, 1):
+    result = m.match(premise, hypothesis)
+    print(
+        f"  {number:02d} {'YES' if label else 'NO ':3s} score={result.score:.4f} "
+        f"matched={result.matched!s:5s} {description}"
+    )

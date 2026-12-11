@@ -1,0 +1,27 @@
+{
+  "hard_positive": [],
+  "soft_positive": [
+    {
+      "condition": "Holds an ML/AI certification",
+      "reason": "Production experience with embeddings-based retrieval systems… LLM fine-tuning experience… evaluation frameworks for ranking systems",
+      "source_line": 52,
+      "sql": "SELECT DISTINCT candidate_id FROM certifications WHERE name IN ('Deep Learning Specialization', 'NLP Specialization', 'Google Cloud Professional ML Engineer', 'LangChain for LLM Application Development', 'AWS Certified Machine Learning Specialty')"
+    }
+  ],
+  "soft_negative": [
+    {
+      "condition": "Average job tenure of 18 months or less (title-chasing pattern)",
+      "reason": "Title-chasers. If your career trajectory shows you optimizing for 'Senior' → 'Staff' → 'Principal' titles by switching companies every 1.5 years, we're not a fit. We need someone who plans to be here for 3+ years.",
+      "source_line": 72,
+      "sql": "SELECT candidate_id FROM career_history GROUP BY candidate_id HAVING AVG(duration_months) <= 18"
+    }
+  ],
+  "hard_negative": [
+    {
+      "condition": "Entire career spent at IT services or consulting firms",
+      "reason": "People who have only worked at consulting firms (TCS, Infosys, Wipro, Accenture, Cognizant, Capgemini, etc.) in their entire career.",
+      "source_line": 74,
+      "sql": "SELECT candidate_id FROM career_history GROUP BY candidate_id HAVING COUNT(*) = SUM(CASE WHEN industry IN ('IT Services', 'Consulting') THEN 1 ELSE 0 END)"
+    }
+  ]
+}

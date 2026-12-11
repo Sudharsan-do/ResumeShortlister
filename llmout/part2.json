@@ -1,0 +1,29 @@
+{
+  "hard_positive": [
+    {
+      "condition": "Candidate is based in a preferred city (Noida, Pune, Hyderabad, Mumbai, or Delhi) or is willing to relocate",
+      "reason": "Location: Pune/Noida-preferred but flexible. Candidates in Hyderabad, Pune, Mumbai, Delhi NCR welcome to apply. Open to relocation candidates from Tier-1 Indian cities.",
+      "sql": "SELECT candidate_id FROM location WHERE location IN ('Noida, Uttar Pradesh', 'Pune, Maharashtra', 'Hyderabad, Telangana', 'Mumbai, Maharashtra', 'Delhi, Delhi', 'Gurgaon, Haryana') OR willing_to_relocate = TRUE"
+    }
+  ],
+  "soft_positive": [
+    {
+      "condition": "Candidate is comfortable with hybrid or flexible work arrangements",
+      "reason": "We have offices in Noida and Pune (mostly used Tue/Thu). We don't require any specific number of in-office days.",
+      "sql": "SELECT candidate_id FROM location WHERE preferred_work_mode IN ('hybrid', 'flexible')"
+    }
+  ],
+  "soft_negative": [],
+  "hard_negative": [],
+  "must-have": [],
+  "good-to-have": [],
+  "relevant_field_of_studies": [
+    "Machine Learning",
+    "Artificial Intelligence",
+    "Data Science",
+    "Computer Science",
+    "Information Technology",
+    "Statistics",
+    "Mathematics"
+  ]
+}

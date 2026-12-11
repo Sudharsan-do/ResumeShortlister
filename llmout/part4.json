@@ -1,0 +1,125 @@
+{
+  "weights": {
+    "profile_completeness_score": 0.03,
+    "profile_views_received_30d": 0.02,
+    "applications_submitted_30d": 0.03,
+    "recruiter_response_rate": 0.08,
+    "avg_response_time_hours": 0.06,
+    "connection_count": 0.04,
+    "github_activity_score": 0.22,
+    "search_appearance_30d": 0.02,
+    "saved_by_recruiters_30d": 0.03,
+    "interview_completion_rate": 0.04,
+    "offer_acceptance_rate": 0.04,
+    "days_since_last_active": 0.09,
+    "days_since_signup": 0.02,
+    "notice_period_days": 0.14,
+    "salary_min_lpa": 0.05,
+    "verified_email": 0.03,
+    "verified_phone": 0.03,
+    "linkedin_connected": 0.03
+  },
+  "reasoning": {
+    "profile_completeness_score": "No explicit signal beyond general hiring norms; small baseline.",
+    "profile_views_received_30d": "Not emphasized by JD; baseline only.",
+    "applications_submitted_30d": "Not discussed; baseline weight.",
+    "recruiter_response_rate": "JD explicitly wants candidates 'we can actually talk to,' implying responsiveness matters.",
+    "avg_response_time_hours": "Async-first culture and explicit need to reach active candidates raises moderate urgency.",
+    "connection_count": "Senior founding-team role with mentoring responsibilities gives some weight, though not a leadership/networking-heavy hire.",
+    "github_activity_score": "JD explicitly wants external validation via open-source/code visibility and deep hands-on engineering, strongly raising this signal.",
+    "search_appearance_30d": "No JD signal; baseline.",
+    "saved_by_recruiters_30d": "No explicit signal; baseline.",
+    "interview_completion_rate": "Hiring process rigor implied but not emphasized; modest baseline.",
+    "offer_acceptance_rate": "Not directly discussed; modest baseline.",
+    "days_since_last_active": "JD explicitly wants candidates currently active/in-market, raising this signal.",
+    "days_since_signup": "Not discussed; baseline weight.",
+    "notice_period_days": "JD explicitly states strong preference for sub-30-day notice and buyout willingness, a clear immediate-joiner signal.",
+    "salary_min_lpa": "Series A startup with budget constraints implied, though not explicitly stressed as a hard constraint.",
+    "verified_email": "No regulated/compliance language; small baseline.",
+    "verified_phone": "No regulated/compliance language; small baseline.",
+    "linkedin_connected": "Not a sales/BD/networking-heavy role; baseline weight only."
+  },
+  "signals": [
+    {
+      "field": "profile_completeness_score",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "no_of_days_since_signup",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "no_of_days_since_lastactive",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "profile_views_received_30d",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "applications_submitted_30d",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "recruiter_response_rate",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "avg_response_time_hours",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "connection_count",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "endorsements_received",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "notice_period_days",
+      "hard_gate": { "max": 30 },
+      "reasoning": "JD wants sub-30-day notice, buyout up to 30 days; framed as preference not hard cutoff."
+    },
+    {
+      "field": "github_activity_score",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "search_appearance_30d",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "saved_by_recruiters_30d",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "interview_completion_rate",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "offer_acceptance_rate",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "verified_email",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "verified_phone",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "linkedin_connected",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "salary_min_lpa",
+      "reasoning": "No literal JD number or boolean for this field."
+    },
+    {
+      "field": "salary_max_lpa",
+      "reasoning": "No literal JD number or boolean for this field."
+    }
+  ]
+}

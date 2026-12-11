@@ -1,0 +1,208 @@
+{
+  "skills": {
+    "musthave": {
+      "Embedding & Retrieval Core": [
+        "Embeddings",
+        "Sentence Transformers",
+        "Vector Representations",
+        "Text Encoders",
+        "Information Retrieval",
+        "Information Retrieval Systems",
+        "Semantic Search"
+      ],
+      "Vector Search Infrastructure": [
+        "Vector Search",
+        "Pinecone",
+        "Weaviate",
+        "Qdrant",
+        "pgvector",
+        "Milvus",
+        "FAISS",
+        "OpenSearch",
+        "Elasticsearch",
+        "Search Infrastructure",
+        "Indexing Algorithms",
+        "Search Backend"
+      ],
+      "Ranking & Matching Systems": [
+        "Ranking Systems",
+        "Learning to Rank",
+        "Content Matching",
+        "Search & Discovery"
+      ],
+      "Language Models in Production": [
+        "LLMs",
+        "NLP",
+        "Natural Language Processing"
+      ],
+      "Core Engineering Language": [
+        "Python"
+      ]
+    },
+    "goodtohave": {
+      "LLM Adaptation & Fine-tuning": [
+        "Fine-tuning LLMs",
+        "LoRA",
+        "QLoRA",
+        "PEFT",
+        "Model Adaptation"
+      ],
+      "Applied ML & Open Ecosystem": [
+        "Recommendation Systems",
+        "Open-source ML libraries"
+      ]
+    },
+    "nicetohave": {
+      "LLM Integration & Augmentation": [
+        "RAG",
+        "Prompt Engineering",
+        "Hugging Face Transformers",
+        "LlamaIndex"
+      ],
+      "ML Foundations & Frameworks": [
+        "Machine Learning",
+        "Deep Learning",
+        "PyTorch",
+        "scikit-learn"
+      ],
+      "ML Observability & Ops": [
+        "MLOps",
+        "MLflow",
+        "Weights & Biases"
+      ],
+      "Production Engineering": [
+        "Docker",
+        "Kubernetes",
+        "CI/CD",
+        "REST APIs",
+        "FastAPI",
+        "Microservices"
+      ],
+      "Document & Pipeline Handling": [
+        "Document Processing",
+        "Data Pipelines"
+      ]
+    }
+  },
+  "leftout_audit": {
+    "negative_signal": {
+      "LangChain": "JD explicitly calls out 'LangChain tutorials' as a disqualifier signal for shallow AI experience.",
+      "Computer Vision": "JD explicitly disqualifies people whose primary expertise is computer vision without significant NLP/IR exposure.",
+      "Image Classification": "JD explicitly disqualifies computer vision specialists; no CV work in this role.",
+      "Object Detection": "Same explicit CV disqualifier as Image Classification.",
+      "YOLO": "Computer vision object detection; explicitly out-of-scope domain per JD.",
+      "OpenCV": "Computer vision library; explicitly disqualified domain.",
+      "CNN": "Convolutional neural network; computer vision architecture in an explicitly excluded domain.",
+      "Speech Recognition": "JD explicitly disqualifies speech/ASR specialists without NLP/IR background.",
+      "ASR": "Same explicit disqualifier as Speech Recognition.",
+      "TTS": "Text-to-speech; speech domain is explicitly excluded.",
+      "Reinforcement Learning": "Not mentioned; belongs to research-heavy paradigm JD explicitly deprioritises.",
+      "GANs": "Generative adversarial networks; image-generation research domain, explicitly excluded context.",
+      "Diffusion Models": "Image generation; computer vision / creative-AI domain, not relevant here."
+    },
+    "descriptive_only": {
+      "BM25": "Mentioned only to describe the current inadequate system being replaced ('mostly BM25 + rule-based scoring, working but not great'), not as a candidate skill requirement."
+    },
+    "irrelevant_domain": {
+      "Tailwind": "CSS utility framework; no frontend UI work in this role.",
+      "Photoshop": "Visual design tool; no design work in this role.",
+      "Illustrator": "Vector design tool; no design work in this role.",
+      "Figma": "UI/UX design tool; no design work in this role.",
+      "SEO": "Search engine optimisation marketing discipline; unrelated to ML search systems here.",
+      "Excel": "Spreadsheet tool; no data analysis via spreadsheets in scope.",
+      "PowerPoint": "Presentation tool; not a technical skill for this role.",
+      "Tally": "Accounting software; completely irrelevant domain.",
+      "Accounting": "Finance domain; no signal in this JD.",
+      "Marketing": "Business/marketing function; not relevant.",
+      "Sales": "Sales function; not relevant.",
+      "SAP": "Enterprise ERP; no signal in this JD.",
+      "Salesforce CRM": "CRM platform; no signal in this JD.",
+      "Six Sigma": "Process improvement methodology; not relevant.",
+      "Content Writing": "Writing/copywriting skill; not relevant.",
+      "React": "Frontend JS framework; no frontend work in this role.",
+      "Angular": "Frontend JS framework; no frontend work in this role.",
+      "Vue.js": "Frontend JS framework; no frontend work in this role.",
+      "Next.js": "Frontend/fullstack JS framework; no frontend work in this role.",
+      "Redux": "Frontend state management; no frontend work in this role.",
+      "TypeScript": "JavaScript superset; no JS/TS work implied in this role.",
+      "JavaScript": "Frontend/Node language; no JS work implied in this role.",
+      "HTML": "Markup language; no frontend work in this role.",
+      "CSS": "Stylesheet language; no frontend work in this role.",
+      "Webpack": "JS bundler; no frontend work in this role.",
+      "GraphQL": "API query language; no GraphQL signal in this JD.",
+      "Node.js": "JS runtime; no Node.js signal in this JD.",
+      "Hadoop": "Legacy batch processing; no big data / Hadoop signal in this JD.",
+      "Spark": "Distributed data processing; no explicit mention or strong implication.",
+      "Kafka": "Streaming data platform; no event-streaming signal in this JD.",
+      "Apache Beam": "Batch/stream processing; no signal in this JD.",
+      "Apache Flink": "Stream processing; no signal in this JD.",
+      "Airflow": "Workflow orchestration; no explicit pipeline orchestration signal.",
+      "Workflow Orchestration": "No explicit workflow orchestration requirement mentioned.",
+      "Databricks": "Unified analytics platform; no Databricks signal in this JD.",
+      "Snowflake": "Cloud data warehouse; no data warehouse signal in this JD.",
+      "BigQuery": "Google cloud DWH; no signal in this JD.",
+      "dbt": "Data transformation tool; no analytics engineering signal.",
+      "ETL": "Data pipeline pattern; no ETL-specific signal in this JD.",
+      "MongoDB": "NoSQL document database; no signal in this JD.",
+      "PostgreSQL": "Relational database; no explicit signal (pgvector not named).",
+      "Redis": "In-memory data store; no caching or session signal in this JD.",
+      "pgvector": "Postgres vector extension; not explicitly named and PostgreSQL itself not required.",
+      "SQL": "Relational query language; no explicit SQL requirement in this JD.",
+      "Java": "JVM language; no Java signal in this JD.",
+      "Go": "Systems language; no Go signal in this JD.",
+      "Rust": "Systems language; no Rust signal in this JD.",
+      "Spring Boot": "Java web framework; no Java signal in this JD.",
+      "Terraform": "Infrastructure as code; no IaC signal in this JD.",
+      "Django": "Python web framework; no Django signal in this JD.",
+      "Flask": "Python micro-framework; no Flask signal in this JD.",
+      "gRPC": "RPC framework; no gRPC signal in this JD.",
+      "BentoML": "ML serving framework; no explicit serving framework signal.",
+      "Kubeflow": "ML pipeline on Kubernetes; no explicit Kubeflow signal.",
+      "Haystack": "Search/NLP framework; not mentioned, and JD prefers first-principles over frameworks.",
+      "LangChain": "Already in negative_signal above.",
+      "LlamaIndex": "RAG orchestration framework; JD leans anti-framework, but included in nicetohave as LLM retrieval context is relevant — moved to output. (See corrections.)",
+      "Agile": "Project management methodology; no explicit Agile/Scrum signal beyond general startup culture.",
+      "Scrum": "Agile framework; no explicit signal.",
+      "Project Management": "Management discipline; not a skill requirement for this IC role.",
+      "Statistical Modeling": "Statistical ML; not explicitly called out, covered by Machine Learning.",
+      "Forecasting": "Time series forecasting; not relevant to search/ranking domain.",
+      "Time Series": "Time series analysis; not relevant to this role.",
+      "Feature Engineering": "ML data preparation; implied but not explicitly called out; subsumed by Machine Learning.",
+      "Data Science": "Broad umbrella; subsumed by Machine Learning (nicetohave) and more specific labels.",
+      "TensorFlow": "ML framework; JD doesn't specify PyTorch vs TF; PyTorch included as more common in NLP/IR; TF has no independent signal.",
+      "GCP": "Cloud platform; no specific cloud provider mentioned.",
+      "AWS": "Cloud platform; no specific cloud provider mentioned.",
+      "Azure": "Cloud platform; no specific cloud provider mentioned."
+    },
+    "no_jd_signal": {
+      "Statistical Modeling": "No explicit statistical modelling requirement; subsumed by Machine Learning.",
+      "Feature Engineering": "Implied by ML work but never explicitly mentioned; subsumed by Machine Learning.",
+      "Data Science": "Broad label subsumed by Machine Learning and more specific retrieval labels.",
+      "TensorFlow": "No framework preference stated; PyTorch chosen as representative deep learning framework for NLP/IR; TF has no independent signal.",
+      "GCP": "No cloud provider specified in JD.",
+      "AWS": "No cloud provider specified in JD.",
+      "Azure": "No cloud provider specified in JD.",
+      "Agile": "General startup culture mentioned but Agile not explicitly required.",
+      "Scrum": "No explicit Scrum signal.",
+      "Project Management": "IC engineering role; PM skills not listed.",
+      "Forecasting": "Time series forecasting not relevant here.",
+      "Time Series": "Not relevant to search/ranking systems in this JD.",
+      "Haystack": "Not mentioned; JD's anti-framework stance makes this unlikely to be valued."
+    },
+    "subsumed": {
+      "Data Science": "Covered by Machine Learning (nicetohave) and the more specific retrieval/ranking labels.",
+      "Feature Engineering": "Subsumed by Machine Learning; implied by production ML work but no independent signal.",
+      "Statistical Modeling": "Subsumed by Machine Learning; no independent signal.",
+      "Natural Language Processing": "Kept as independent label (musthave) because JD explicitly calls out 'NLP/IR exposure' as a hard requirement alongside NLP; both NLP and Natural Language Processing are in the enum and both have direct signal. (See corrections.)"
+    }
+  },
+  "corrections": [
+    "LlamaIndex: Initially placed in leftout_audit (no_jd_signal / anti-framework lean). Moved to nicetohave under 'LLM Integration & Augmentation' because the JD's retrieval + LLM re-ranking context gives it weak but real signal, and the JD's anti-framework stance targets LangChain tutorials specifically, not all orchestration libraries.",
+    "Semantic Search: Initially drafted as nicetohave (implied). Upgraded to musthave under 'Embedding & Retrieval Core' because the JD explicitly requires dense retrieval with embeddings — semantic search is the direct production manifestation of this requirement, not a bonus.",
+    "NLP vs Natural Language Processing: Both labels exist in the enum. Both are retained in musthave separately because the JD uses 'NLP/IR' as an explicit hard disqualifier axis — keeping both preserves full enum coverage and both have direct JD signal.",
+    "Workflow Orchestration: Listed in leftout_audit (irrelevant_domain) and also under no_jd_signal — consolidated to irrelevant_domain only to avoid duplicate audit entries.",
+    "Hadoop, Scrum, Photoshop: Appeared twice in leftout_audit draft — deduplicated to single entries under irrelevant_domain.",
+    "TensorFlow: No framework preference stated in JD. Left in leftout_audit (no_jd_signal); PyTorch included in nicetohave as the dominant NLP/IR framework implied by the sentence-transformers / embeddings ecosystem.",
+    "Data Pipelines: Included in nicetohave (Document & Pipeline Handling) because production ML systems at scale imply data pipeline work, and the JD's 90-day plan (eval infrastructure, index refresh) implies pipeline management."
+  ]
+}

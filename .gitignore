@@ -1,0 +1,65 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Caches & test artifacts
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local SQLite caches & model weights
+*.sqlite
+*.sqlite3
+*.db
+models/*
+!models/.gitkeep
+
+# Large datasets (keep jd.json / job_description.docx)
+data/*.jsonl
+*.jsonl
+
+# Generated ranking outputs
+output/
+submission.csv
+submission_with_reasoning.csv
+top_*_reasoning.json
+
+# Presentation decks, slide generators, and exported slide assets
+*.pptx
+*.ppt
+*.key
+*.odp
+slide_images/
+slides/
+deck/
+presentation/
+generate_deck.py
+generate_indiaruns_ppt.py
+*_Presentation.*
+
+# OS & editor files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+.env
+.env.local

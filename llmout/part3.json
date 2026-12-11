@@ -1,0 +1,160 @@
+{
+  "mustHave": [
+    {
+      "claim": "Has experience in production embeddings-based retrieval systems",
+      "evidence": [
+        "Deployed a sentence-transformers embedding pipeline to power semantic search.",
+        "Built and maintained an embeddings-based retrieval service.",
+        "Migrated a production embedding model to a newer model, monitoring embedding drift.",
+        "Owned the embedding refresh pipeline, re-indexing documents nightly.",
+        "Diagnosed a retrieval-quality regression caused by embedding drift.",
+        "Implemented drift-detection alerts comparing live embedding distributions.",
+        "Compared recall@k between an incumbent and a new embedding model.",
+        "Led the remediation for a production incident caused by stale embeddings.",
+        "Used embedding similarity to power item-item candidate retrieval for cold-start recommendations.",
+        "Built a content-based recommendation component using embedding similarity to retrieve candidate items.",
+        "Implemented an embedding-based candidate retrieval stage in a recommendation pipeline.",
+        "Generated item embeddings to power a similarity-search-based recommendation feature.",
+        "Owned the embedding-based candidate generation layer for a recommendation system."
+      ]
+    },
+    {
+      "claim": "Has experience in vector databases and hybrid search infrastructure",
+      "evidence": [
+        "Operated a production Elasticsearch cluster combining BM25 keyword search with dense vector retrieval for hybrid ranking.",
+        "Migrated a company's vector search infrastructure from FAISS to Qdrant to support real-time upserts at scale.",
+        "Tuned Pinecone index configurations (pod type, replication, metadata filtering) to meet sub-100ms latency SLAs.",
+        "Built a hybrid search layer in OpenSearch blending dense vector similarity with sparse lexical scores.",
+        "Scaled a Milvus deployment to serve tens of millions of vectors with horizontal sharding across multiple nodes.",
+        "Designed the index architecture for a Weaviate cluster supporting multi-tenant filtering and real-time updates.",
+        "Managed capacity planning and cost optimization for a production vector database serving 50M+ embeddings.",
+        "Debugged and resolved index corruption issues in a production FAISS deployment during a high-traffic launch.",
+        "Set up monitoring and alerting for vector database query latency, recall, and index health in production.",
+        "Owned the operational runbook for vector database failover and disaster recovery in a live search system."
+      ]
+    },
+    {
+      "claim": "Has experience in writing production-quality Python code",
+      "evidence": [
+        "Writes Python services that run in production handling real user traffic.",
+        "Enforces type hints and linting standards across a shared Python codebase.",
+        "Refactored a legacy Python codebase into modular, tested services.",
+        "Built reusable internal Python libraries adopted by other teams.",
+        "Wrote comprehensive unit tests for production Python code.",
+        "Designed a Python microservice architecture.",
+        "Owns production pipelines for a Python codebase.",
+        "Reviews Python code for maintainability before it reaches production.",
+        "Optimized Python service performance through profiling and async I/O.",
+        "Authored integration test suites for production Python services."
+      ]
+    },
+    {
+      "claim": "Has experience in designing evaluation frameworks for ranking systems",
+      "evidence": [
+        "Computed NDCG across ranking model candidates before deployment.",
+        "Computed MRR across ranking model candidates before deployment.",
+        "Correlated offline ranking metrics with online ranking performance.",
+        "Built dashboards tracking NDCG over time to catch ranking-quality regressions.",
+        "Designed a held-out evaluation set to benchmark ranking models against human judgments.",
+        "Built a regression-testing suite that flagged ranking-quality drops using offline NDCG scores.",
+        "Measured how ranking-feature changes affected NDCG.",
+        "Scored re-ranker output quality using NDCG against a human-labeled benchmark.",
+        "Defined the relevance-judgment annotation guidelines used to evaluate ranking model quality.",
+        "Presented offline NDCG and MRR metrics to guide a ranking model launch decision."
+      ]
+    },
+    {
+      "claim": "Has experience in classical information retrieval and ranking techniques",
+      "evidence": [
+        "Built a search engine using inverted indices and raw term-frequency scoring as the only ranking signal.",
+        "Built a TF-IDF scoring system that was for a search product.",
+        "Applied stemming, stopword removal, and term-proximity scoring",
+        "Built a model using only lexical features like term frequency and document length.",
+        "Optimized inverted-index lookup performance for a search engine.",
+        "Built query-expansion and spell-correction tooling for a keyword-only search pipeline",
+        "Wrote internal documentation on inverted-index construction for a search stack.",
+        "Tuned keyword based term-weighting as the sole relevance signal"
+      ]
+    }
+  ],
+  "goodToHave": [
+    {
+      "claim": "Has experience in LLM fine-tuning techniques",
+      "evidence": [
+        "Fine-tuned a large language model using LoRA.",
+        "Applied QLoRA to fine-tune a quantized LLM on limited GPU resources.",
+        "Used PEFT techniques to adapt a pretrained LLM for a scoring task.",
+        "Ran hyperparameter sweeps for LoRA rank and learning rate.",
+        "Built a fine-tuning pipeline for an LLM, including data curation and evaluation.",
+        "Compared prompt-based few-shot approaches against LoRA fine-tuning.",
+        "Fine-tuned an open-source LLM on proprietary labeled data.",
+        "Managed training infrastructure for LoRA fine-tuning jobs.",
+        "Deployed a LoRA-adapted model instead of a larger fine-tuned model to cut inference cost."
+      ]
+    },
+    {
+      "claim": "Has experience in learning-to-rank models",
+      "evidence": [
+        "Trained an model using a ranking objective to order search results.",
+        "Built a neural ranking model trained with a pairwise loss function to order search results.",
+        "Trained ranking model on click-through and dwell-time features to order search results.",
+        "Compared pairwise and listwise loss formulations for training a ranking model.",
+        "Tuned a ranking model's training objective directly against NDCG rather than a proxy metric.",
+        "Built a neural scorer combining multiple features to produce a ranked ordering of candidates.",
+        "Trained a re-ranking model on behavioral signals to reorder an initial set of candidates.",
+        "Retrained a production ranking model on a recurring cadence as user behavior shifted.",
+        "Ran an experiment comparing a neural ranker against a different ranker, both trained with ranking objectives."
+      ]
+    },
+    {
+      "claim": "Has experience in HR-tech, recruiting tech, or marketplace products",
+      "evidence": [
+        "Built candidate-matching features for a recruiting platform connecting job seekers with employers.",
+        "Worked on a two-sided marketplace connecting buyers and sellers, not a single-sided consumer product.",
+        "Built features for an applicant-tracking system used by recruiters to screen candidates.",
+        "Worked on a job-search product's matching system between job postings and job seekers.",
+        "Built recruiter-facing search tools for a talent-sourcing platform.",
+        "Worked on a gig-economy marketplace matching workers to available jobs.",
+        "Translated recruiter hiring workflows into product requirements for an HR-tech platform.",
+        "Built candidate-recommendation features specifically for a recruiting platform's hiring managers.",
+        "Built features for a job-recommendation product aimed at job seekers.",
+        "Owned the matching logic connecting two sides of a marketplace transaction (buyers/sellers or workers/jobs).",
+        "Built a model scoring how well a job applicant's resume matches a job posting.",
+        "Used recruiter accept/reject feedback on candidate suggestions to improve a hiring-relevance model.",
+        "Built review tooling for recruiters to evaluate algorithmically suggested job candidates.",
+        "Worked on the applicant-to-job matching system inside a recruiting platform.",
+        "Tuned a hiring platform's candidate-suggestion relevance using recruiter feedback signals."
+      ]
+    },
+    {
+      "claim": "Has experience in distributed systems and large-scale inference optimization",
+      "evidence": [
+        "Designed a distributed model-serving architecture handling inference requests across multiple GPU nodes.",
+        "Optimized batch inference throughput for a large-scale ML pipeline processing tens of millions of records daily.",
+        "Built a distributed feature store supporting low-latency reads for real-time inference at scale.",
+        "Reduced inference latency by implementing dynamic batching and model quantization for a production serving system.",
+        "Architected a horizontally scalable inference service using load balancing across containerized model replicas.",
+        "Implemented model sharding to serve a large model that exceeded single-GPU memory capacity.",
+        "Led capacity planning for a distributed inference system to handle peak-traffic scaling events.",
+        "Optimized a distributed training pipeline, reducing multi-node training time through data-parallel optimizations.",
+        "Designed fault-tolerant distributed inference infrastructure with automatic failover across availability zones.",
+        "Profiled and optimized GPU utilization across a distributed inference fleet, cutting serving costs significantly."
+      ]
+    },
+    {
+      "claim": "Has experience in open-source contributions in the AI/ML space",
+      "evidence": [
+        "Maintains an open-source Python library with external contributors submitting pull requests.",
+        "Contributed performance optimizations to a popular open-source library.",
+        "Published an open-source implementation that gained adoption in the ML community.",
+        "Authored and merged pull requests improving documentation for a widely used open-source project.",
+        "Released an open-source benchmark suite used by external teams.",
+        "Presented an open-source project at a community meetup.",
+        "Maintains a public GitHub repository of reusable tooling used by external teams.",
+        "Contributed bug fixes to an open-source library used in production by other companies.",
+        "Co-authored an open-source library that is publicly available on GitHub.",
+        "Actively reviews and merges community pull requests as a maintainer of an open-source project."
+      ]
+    }
+  ]
+}
